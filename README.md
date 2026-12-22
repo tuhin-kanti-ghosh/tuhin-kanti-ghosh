@@ -57,14 +57,32 @@ I take cloud infrastructure and LLM applications apart to find how they fail, th
 
 ---
 
-### 🚀 Featured Projects
+### 🚀 Pinned Repositories
 
-| Project | Description | Stars |
-|---------|-------------|-------|
-| [**rustsec-suite**](https://github.com/tuhin-kanti-ghosh/rustsec-suite) | Rust security tooling collection — vulnerability scanning, advisory parsing, and supply-chain integrity checks | ⭐ |
-| [**sevabook**](https://github.com/tuhin-kanti-ghosh/sevabook) | Service booking platform with secure multi-tenant architecture | ⭐ |
-| [**bugbounty**](https://github.com/tuhin-kanti-ghosh/bugbounty) | Bug bounty methodology, recon automation, and vulnerability templates | ⭐ |
-| [**ctf**](https://github.com/tuhin-kanti-ghosh/ctf) | CTF writeups, tools, and exploitation techniques | ⭐ |
+| Repository | Description | Language | Stars |
+|------------|-------------|----------|-------|
+| [**rustsec-suite**](https://github.com/tuhin-kanti-ghosh/rustsec-suite) | Local, offline-first web application security testing suite in Rust: HTTP/1.1 proxy, TLS interception, Repeater, Intruder, scanner, HTML reports, WebSocket capture, WASM plugins | Rust | ⭐ 1 |
+| [**argus**](https://github.com/tuhin-kanti-ghosh/argus) | Open-source reconnaissance tool for discovering and fingerprinting exposed AI/ML infrastructure: inference servers, vector databases, agent runtimes, orchestrators, notebook servers, and model registries | Go | ⭐ 0 |
+| [**pdfsteg**](https://github.com/tuhin-kanti-ghosh/pdfsteg) | Hide, find and extract secret data inside PDF files using multiple steganographic methods | Go | ⭐ 0 |
+| [**cluster-observer**](https://github.com/tuhin-kanti-ghosh/cluster-observer) | Kubernetes cluster observability platform with cost intelligence, incident management, and web dashboard | Go | ⭐ 0 |
+| [**ftp-search-engine**](https://github.com/tuhin-kanti-ghosh/ftp-search-engine) | Distributed FTP search engine with politeness controls, rate limiting, and REST API | Go | ⭐ 0 |
+
+---
+
+### 📦 Other Notable Projects
+
+| Repository | Description | Language |
+|------------|-------------|----------|
+| [**grc-study-module**](https://github.com/tuhin-kanti-ghosh/grc-study-module) | Complete GRC Curriculum — 44 modules covering Governance, Risk, Compliance, Cloud Security, and AI Governance | Markdown |
+| [**useful-shell-scripts**](https://github.com/tuhin-kanti-ghosh/useful-shell-scripts) | Collection of practical shell scripts for Linux automation, security auditing, and DevOps tasks | Shell |
+| [**naadmandir**](https://github.com/tuhin-kanti-ghosh/naadmandir) | Modern web application built with TypeScript and React | TypeScript |
+| [**pixelfeed**](https://github.com/tuhin-kanti-ghosh/pixelfeed) | Image sharing platform with Go backend | Go |
+| [**f-pdf**](https://github.com/tuhin-kanti-ghosh/f-pdf) | PDF manipulation and processing utilities | TypeScript |
+| [**devops-cron-automation**](https://github.com/tuhin-kanti-ghosh/devops-cron-automation) | Cron-based automation scripts for DevOps workflows | Shell |
+| [**wipemeta**](https://github.com/tuhin-kanti-ghosh/wipemeta) | Metadata removal and privacy tool | TypeScript |
+| [**run-Uncensored-llm-on-kaggle**](https://github.com/tuhin-kanti-ghosh/run-Uncensored-llm-on-kaggle) | Kaggle setup for running uncensored LLMs with Ollama | Jupyter Notebook |
+| [**linux-sys-check**](https://github.com/tuhin-kanti-ghosh/linux-sys-check) | Linux system health and security checking scripts | Shell |
+| [**packettracer-arch-linux**](https://github.com/tuhin-kanti-ghosh/packettracer-arch-linux) | Cisco Packet Tracer installation scripts for Arch Linux | Shell |
 
 > 👉 **Full project list:** [github.com/tuhin-kanti-ghosh?tab=repositories](https://github.com/tuhin-kanti-ghosh?tab=repositories)
 
