@@ -35,8 +35,11 @@ async function main() {
 
   // TEST 5 & 6: every original tool present and technology-specific idle animations exist.
   check('TEST 5 all 16 technology icons present', stack.tools.length === 16 && stack.tools.every((t) => stackSvg.includes(`>${t}</text>`)))
-  const techClasses = ['k8s-wheel', 'docker-float', 'rust-gear', 'py-top', 'py-bottom', 'git-flow', 'gha-1', 'gha-2', 'gha-3', 'aws-smile', 'linux-glow', 'tf-1', 'tf-4', 'prom-flame']
-  check('TEST 6 technology-specific animations', techClasses.every((c) => stackSvg.includes(c)) && stackSvg.includes('sEnter') && stackSvg.includes('sIdle'))
+  check('TEST 6 static icons without transform overrides and detailed Linux icon',
+    !/sEnter|sIdle|@keyframes/.test(stackSvg) &&
+    !/Q-1 32|M3 34L10 28|M37 34L30 28/.test(stackSvg) &&
+    (stackSvg.match(/class="ico/g) || []).length === 0 &&
+    stackSvg.includes('M20 1C11 1 10 9') && stackSvg.includes('<ellipse cx="16.5"'))
 
   // TEST 7: metrics section appears after Stack and before Stats.
   check('TEST 7 metrics after Stack before Stats', idx('stack.svg') < idx('metrics.svg') && idx('metrics.svg') < idx('stats.svg'))
