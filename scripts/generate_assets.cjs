@@ -96,7 +96,7 @@ module.exports = function generateAll(root = path.resolve(__dirname, '..')) {
   const stats = load(root, 'statistics', { months: [], languages: {}, days: {} })
   const asOf = stats.asOf || profile.asOf
   const unchanged = generateUnchanged(root, asOf)
-  generatePortfolio(root)
+  if (process.env.PORTFOLIO_SKIP_RENDER !== '1') generatePortfolio(root)
   generateStack(root, stack)
   generateMetrics(root, stats)
   generateStats(root, stats)
