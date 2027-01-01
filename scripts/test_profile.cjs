@@ -58,7 +58,8 @@ async function main() {
 
   // TEST 14: exact calendar activity preserved, no inactive day illuminated.
   const activeCells = (streakSvg.match(/class="cIn\d+ cHi\d+/g) || []).length
-  const expectedActive = Object.values(stats.days || {}).filter((v) => v > 0).length
+  const expectedActive = Object.entries(stats.days || {}).filter(([d, v]) =>
+    v > 0 && d >= stats.calendarStart && d <= stats.calendarEnd).length
   check('TEST 14 calendar active cells exact', activeCells === expectedActive, `${activeCells} vs ${expectedActive}`)
 
   // TEST 15: zero, single-digit and large counter values in isolated temp generation.
