@@ -44,7 +44,10 @@ jobs:
           python-version: '3.12'
 
       - name: Install numpy
-        run: python -m pip install --quiet numpy
+        run: python3 -m pip install --quiet numpy
+
+      - name: Check renderer dependencies
+        run: python3 -c "import sys,numpy;print(sys.executable,numpy.__version__)" && ffmpeg -version | head -1
 
       - name: Fetch official GitHub statistics
         env:
