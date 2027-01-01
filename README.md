@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://tuhin-kanti-ghosh.github.io/"><img src="assets/portfolio.svg" width="100%" alt="EXPLORE MY PORTFOLIO — https://tuhin-kanti-ghosh.github.io/"></a>
+</p>
+
+<p align="center">
   <img src="assets/about.svg" width="100%" alt="I build open-source tools for web security and Linux. I’m building a local HTTP proxy in Rust. Keryx shows the evidence behind each detected tool. I wrote LidKeep so my laptop stays awake during a build. I track Kubernetes costs and incidents in one place. I share my study notes on risk and compliance.">
 </p>
 
@@ -11,11 +15,15 @@
 </p>
 
 <p align="center">
+  <img src="assets/metrics.svg" width="100%" alt="Total pull requests 3, merged pull requests 1, total commits unavailable">
+</p>
+
+<p align="center">
   <a href="https://github.com/tuhin-kanti-ghosh?tab=repositories"><img src="assets/stats.svg" width="100%" alt="Sep 11, Oct 1, Nov 24, Dec 182, Jan 8. Primary languages by repository count — Go 6, Shell 5, TypeScript 4, Rust 2, Other 3"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="2026-09-06 to 2027-01-01 — 226 contributions over 19 active days. Longest streak of 2 days."></a>
+  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="2026-09-06 to 2027-01-01 — 226 contributions over 19 active days. Current streak 1 days, longest streak 2 days."></a>
 </p>
 
 <p align="center">

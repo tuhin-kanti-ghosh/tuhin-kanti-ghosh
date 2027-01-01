@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2027-01-01T12:28:58Z",
+  "asOf": "2027-01-01",
+  "username": "tuhin-kanti-ghosh",
+  "totalPullRequests": 3,
+  "mergedPullRequests": 1,
+  "totalCommits": null,
+  "commitCoverage": null,
+  "totalContributions": 226,
+  "activeDays": 19,
+  "currentStreak": 1,
+  "longestStreak": 2,
+  "calendarStart": "2026-09-06",
+  "calendarEnd": "2027-01-01",
+  "months": [
+    {
+      "month": "Sep",
+      "count": 11
+    },
+    {
+      "month": "Oct",
+      "count": 1
+    },
+    {
+      "month": "Nov",
+      "count": 24
+    },
+    {
+      "month": "Dec",
+      "count": 182
+    },
+    {
+      "month": "Jan",
+      "count": 8
+    }
+  ],
+  "languages": {
+    "Go": 6,
+    "Shell": 5,
+    "TypeScript": 4,
+    "Rust": 2,
+    "Other": 3
+  },
+  "days": {
+    "2026-09-06": 2,
+    "2026-09-23": 1,
+    "2026-09-24": 3,
+    "2026-09-26": 5,
+    "2026-10-21": 1,
+    "2026-11-01": 13,
+    "2026-11-04": 11,
+    "2026-12-13": 4,
+    "2026-12-14": 91,
+    "2026-12-16": 2,
+    "2026-12-19": 10,
+    "2026-12-20": 7,
+    "2026-12-22": 22,
+    "2026-12-23": 10,
+    "2026-12-25": 1,
+    "2026-12-27": 4,
+    "2026-12-28": 15,
+    "2026-12-30": 16,
+    "2027-01-01": 8
+  },
+  "sources": {
+    "pullRequests": "GitHub REST search/issues (author:tuhin-kanti-ghosh type:pr)",
+    "merged": "GitHub REST search/issues (is:merged)",
+    "commits": "Pending authenticated GraphQL run: lifetime totalCommitContributions"
+  }
+}

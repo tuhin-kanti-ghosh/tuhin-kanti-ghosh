@@ -1,0 +1,21 @@
+{
+  "asOf": "2027-01-01",
+  "baselineCommit": "89c3bf8",
+  "preserved": [
+    "assets/hero.gif",
+    "assets/hero.svg",
+    "assets/still.png",
+    "assets/about.svg",
+    "assets/projects.svg",
+    "assets/repo-rustsec-suite.svg",
+    "assets/repo-keryx.svg",
+    "assets/repo-cluster-observer.svg",
+    "assets/repo-LidKeep.svg",
+    "assets/GitHub.svg",
+    "assets/LinkedIn.svg",
+    "assets/Medium.svg",
+    "assets/Portfolio.svg",
+    "assets/end.svg"
+  ],
+  "note": "Hero portrait and completed panels are preserved byte-for-byte."
+}

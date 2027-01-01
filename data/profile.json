@@ -1,0 +1,19 @@
+{
+  "username": "tuhin-kanti-ghosh",
+  "displayName": "Tuhin Kanti Ghosh",
+  "portfolioUrl": "https://tuhin-kanti-ghosh.github.io/",
+  "profileUrl": "https://github.com/tuhin-kanti-ghosh",
+  "asOf": "2027-01-01",
+  "palette": {
+    "red": "#ff373d",
+    "white": "#f5eeef",
+    "muted": "#b4a6ab",
+    "dark": "#09070a",
+    "border": "#251c21"
+  },
+  "hero": {
+    "gif": "assets/hero.gif",
+    "still": "assets/still.png",
+    "alt": "TUHIN — Cybersecurity student building open-source tools in India. Web security and cloud infrastructure."
+  }
+}

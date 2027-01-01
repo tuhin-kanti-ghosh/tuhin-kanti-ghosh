@@ -1,0 +1,20 @@
+{
+  "tools": [
+    "Rust",
+    "Go",
+    "Python",
+    "TypeScript",
+    "Bash",
+    "Git",
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "AWS",
+    "Azure",
+    "GitHub Actions",
+    "React",
+    "SQLite",
+    "Prometheus"
+  ]
+}

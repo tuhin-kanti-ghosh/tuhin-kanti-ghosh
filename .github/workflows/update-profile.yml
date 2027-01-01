@@ -1,0 +1,67 @@
+name: Update animated profile
+
+# Refreshes official GitHub statistics every ~6 hours and regenerates animated SVGs.
+# On API failure, no files are rewritten: the last valid snapshot and SVGs stay live.
+# Automated commits use [skip ci] to prevent recursive workflow runs.
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # 00:17, 06:17, 12:17, 18:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'README.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-sync
+  cancel-in-progress: false
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Fetch official GitHub statistics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: node scripts/fetch_statistics.cjs
+
+      - name: Regenerate animated assets and README
+        run: node scripts/generate_assets.cjs
+
+      - name: Validate generated SVGs and data
+        run: node scripts/validate_assets.cjs
+
+      - name: Commit meaningful changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md assets/*.svg data/*.json
+          if git diff --cached --quiet; then
+            echo "No meaningful changes."
+            exit 0
+          fi
+          git commit -m "chore: refresh animated profile statistics [skip ci]"
+          git push origin HEAD:main
+
+      - name: Verify README references
+        if: always()
+        run: node scripts/validate_assets.cjs
