@@ -7,8 +7,37 @@ PORTFOLIO reveal (3.5-4.5s), restrained blink (4.5-7.5s), vortex dissolution (7.
 """
 import math
 import os
+import shutil
 import subprocess
 import sys
+
+INSTALL_HINT = (
+    'Install the FFmpeg executable (not the ffmpeg-python wrapper):\n'
+    '  Ubuntu/Debian: sudo apt-get update && sudo apt-get install -y ffmpeg\n'
+    '  Arch Linux:    sudo pacman -S ffmpeg\n'
+    '  macOS:         brew install ffmpeg\n'
+    '  Windows:       winget install Gyan.FFmpeg\n'
+    'Or set FFMPEG_PATH to the absolute path of a valid ffmpeg executable.'
+)
+
+
+def resolve_ffmpeg():
+    """Resolve an absolute, executable FFmpeg path from FFMPEG_PATH or PATH."""
+    custom = os.environ.get('FFMPEG_PATH', '').strip()
+    if custom:
+        candidate = os.path.abspath(custom)
+        if not (os.path.isfile(candidate) and os.access(candidate, os.X_OK)):
+            raise SystemExit(f'FFMPEG_PATH="{custom}" is not an executable FFmpeg file.\n{INSTALL_HINT}')
+        return candidate
+    found = shutil.which('ffmpeg')
+    if not found:
+        raise SystemExit(f'FFmpeg executable not found on PATH.\n{INSTALL_HINT}')
+    return os.path.abspath(found)
+
+
+def ffmpeg_error(action, stderr):
+    detail = (stderr or '').decode('utf8', 'replace').strip()[-1200:]
+    raise SystemExit(f'FFmpeg {action} failed.\n{detail or "No stderr reported."}\n{INSTALL_HINT}')
 import numpy as np
 
 W, H = 1000, 240
@@ -315,6 +344,7 @@ def main():
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
     assets = os.path.join(root, 'assets')
     os.makedirs(assets, exist_ok=True)
+    ffmpeg = resolve_ffmpeg()
     P = make_particles()
     bg = background()
 
@@ -323,22 +353,30 @@ def main():
         os.makedirs(sys.argv[2], exist_ok=True)
         for t in [0.6, 1.8, 3.1, 4.2, 5.2, 6.2, 8.1]:
             frame = render_frame(P, t, bg)
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                            '-s', f'{W}x{H}', '-i', 'pipe:0', '-frames:v', '1',
-                            os.path.join(sys.argv[2], f'f{t:.1f}.png')], input=frame.tobytes(), check=True)
+            r = subprocess.run([ffmpeg, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                                '-s', f'{W}x{H}', '-i', 'pipe:0', '-frames:v', '1',
+                                os.path.join(sys.argv[2], f'f{t:.1f}.png')],
+                               input=frame.tobytes(), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if r.returncode != 0:
+                ffmpeg_error('sample frame rendering', r.stderr)
         print('Samples written to', sys.argv[2])
         return
 
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error',
+    cmd = [ffmpeg, '-y', '-loglevel', 'error',
            '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
            '-filter_complex', '[0:v]split[a][b];[a]palettegen=max_colors=24:stats_mode=diff[p];[b][p]paletteuse=dither=none',
            '-loop', '0', os.path.join(assets, 'portfolio.gif')]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(FRAMES):
-        proc.stdin.write(render_frame(P, i / FPS, bg).tobytes())
-    proc.stdin.close()
-    if proc.wait() != 0:
-        raise SystemExit('ffmpeg GIF encoding failed')
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        for i in range(FRAMES):
+            proc.stdin.write(render_frame(P, i / FPS, bg).tobytes())
+        proc.stdin.close()
+    except (BrokenPipeError, OSError) as err:
+        _, stderr = proc.communicate()
+        ffmpeg_error(f'GIF encoding ({err})', stderr)
+    _, stderr = proc.communicate()
+    if proc.returncode != 0:
+        ffmpeg_error('GIF encoding', stderr)
     with open(os.path.join(assets, 'portfolio.svg'), 'w') as f:
         f.write(still_svg(P))
     print(f'Rendered portfolio.gif ({FRAMES} frames, {FPS} fps) and portfolio.svg still fallback')
