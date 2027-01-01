@@ -65,7 +65,7 @@ module.exports = function generateStreak(root, stats) {
   })
 
   const svg = wrap(W, H, `<defs>${defs}</defs>` + body,
-    `${iso(+start)} to ${iso(+end)} — ${stats.totalContributions ?? 0} contributions over ${stats.activeDays ?? 0} active days. Current streak ${stats.currentStreak ?? 0} days, longest streak ${stats.longestStreak ?? 0} days.`,
+    `Lifetime ${stats.totalContributions ?? 0} contributions over ${stats.activeDays ?? 0} active days. Current streak ${stats.currentStreak ?? 0} days, longest streak ${stats.longestStreak ?? 0} days. Recent calendar ${iso(+start)} to ${iso(+end)}.`,
     css)
   fs.writeFileSync(path.join(root, 'assets/streak.svg'), svg)
   return svg

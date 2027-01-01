@@ -83,7 +83,7 @@ async function fetchWithToken(token, login, previous) {
   // Non-overlapping calendar-year GraphQL ranges: totalCommitContributions counts commits only.
   const createdYear = new Date(u.createdAt).getUTCFullYear()
   const thisYear = new Date().getUTCFullYear()
-  const days = {}, byMonth = {}
+  const days = {}
   let totalCommits = 0, totalContributions = 0
   let firstDay = null, lastDay = null
   for (let y = createdYear; y <= thisYear; y++) {
@@ -100,8 +100,6 @@ async function fetchWithToken(token, login, previous) {
         const n = Number(d.contributionCount || 0)
         if (n > 0) {
           days[d.date] = n
-          const m = new Date(d.date + 'T00:00:00Z').toLocaleString('en-US', { timeZone: 'UTC', month: 'short' })
-          byMonth[m] = (byMonth[m] || 0) + n
           totalContributions += n
           if (!firstDay || d.date < firstDay) firstDay = d.date
           if (!lastDay || d.date > lastDay) lastDay = d.date
@@ -110,11 +108,12 @@ async function fetchWithToken(token, login, previous) {
     }
   }
   const endMs = Date.parse((lastDay || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z')
-  const startDt = new Date(endMs - (endMs % DAY))
-  startDt.setUTCDate(startDt.getUTCDate() - startDt.getUTCDay() - 16 * 7)
-  const calendarStart = firstDay && firstDay < startDt.toISOString().slice(0, 10) ? firstDay : startDt.toISOString().slice(0, 10)
+  const weekStart = new Date(endMs - (endMs % DAY))
+  weekStart.setUTCDate(weekStart.getUTCDate() - weekStart.getUTCDay() - 16 * 7)
+  const calendarStart = weekStart.toISOString().slice(0, 10)
   const calendarEnd = new Date(endMs).toISOString().slice(0, 10)
-  const s = streaks(days, +new Date(calendarStart + 'T00:00:00Z'), endMs)
+  const historyStart = firstDay || u.createdAt.slice(0, 10)
+  const s = streaks(days, +new Date(historyStart + 'T00:00:00Z'), endMs)
   const all = await restAll(`/users/${encodeURIComponent(login)}/repos?type=owner&sort=updated`, token)
   const counts = {}
   for (const r of all) {
@@ -126,13 +125,22 @@ async function fetchWithToken(token, login, previous) {
   const languages = Object.fromEntries(top)
   const other = Object.entries(counts).filter(([k]) => !(k in languages)).reduce((n, [, v]) => n + v, 0)
   if (other) languages.Other = other
-  const monthOrder = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  const currentYear = new Date(endMs).getUTCFullYear()
-  const months = monthOrder.filter((m) => m in byMonth).map((month) => ({ month, count: byMonth[month] }))
-  void currentYear
+  // Trailing 5 calendar months ending at calendarEnd, always chronological.
+  const months = []
+  const endDate = new Date(calendarEnd + 'T00:00:00Z')
+  for (let k = 4; k >= 0; k--) {
+    const label = new Date(Date.UTC(endDate.getUTCFullYear(), endDate.getUTCMonth() - k, 1))
+      .toLocaleString('en-US', { timeZone: 'UTC', month: 'short' })
+    months.push({ month: label, count: 0 })
+  }
+  for (const [date, count] of Object.entries(days)) {
+    const label = new Date(date + 'T00:00:00Z').toLocaleString('en-US', { timeZone: 'UTC', month: 'short' })
+    const slot = months.find((m) => m.month === label)
+    if (slot) slot.count += Number(count || 0)
+  }
   return {
     generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
-    asOf: calendarEnd, username: login,
+    asOf: calendarEnd, username: login, historyStart,
     totalPullRequests, mergedPullRequests,
     totalCommits,
     commitCoverage: `GitHub GraphQL totalCommitContributions, calendar years ${createdYear}–${thisYear} (UTC)`,

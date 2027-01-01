@@ -77,7 +77,7 @@ function writeReadme(root, { profile, stack, stats, asOf }, { facts, projects })
     picture('stack.svg', stack.tools.join(', ')),
     picture('metrics.svg', `Total pull requests ${stats.totalPullRequests ?? 'unavailable'}, merged pull requests ${stats.mergedPullRequests ?? 'unavailable'}, total commits ${stats.totalCommits ?? 'unavailable'}`),
     link(user + '?tab=repositories', picture('stats.svg', monthsAlt + '. Primary languages by repository count — ' + langAlt)),
-    link(user, picture('streak.svg', `${stats.calendarStart} to ${stats.calendarEnd} — ${stats.totalContributions ?? 0} contributions over ${stats.activeDays ?? 0} active days. Current streak ${stats.currentStreak ?? 0} days, longest streak ${stats.longestStreak ?? 0} days.`)),
+    link(user, picture('streak.svg', `Lifetime ${stats.totalContributions ?? 0} contributions over ${stats.activeDays ?? 0} active days. Current streak ${stats.currentStreak ?? 0} days, longest streak ${stats.longestStreak ?? 0} days. Recent calendar ${stats.calendarStart} to ${stats.calendarEnd}.`)),
     link(user + '?tab=repositories', picture('projects.svg', 'Selected projects')),
     ...[0, 2].map(i => projects.slice(i, i + 2).map(([name, desc, lang]) =>
       link(user + '/' + name, picture('repo-' + name + '.svg', name + ' (' + lang + ') — ' + desc.join(' '), '49%'))).join(' ')),

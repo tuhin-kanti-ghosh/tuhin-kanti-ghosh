@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="2025-03-13 to 2027-01-01 — 249 contributions over 20 active days. Current streak 1 days, longest streak 2 days."></a>
+  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="Lifetime 249 contributions over 20 active days. Current streak 1 days, longest streak 2 days. Recent calendar 2025-03-13 to 2027-01-01."></a>
 </p>
 
 <p align="center">
