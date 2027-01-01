@@ -1,26 +1,19 @@
 {
-  "generatedAt": "2027-01-01T12:31:48Z",
+  "generatedAt": "2027-01-01T12:37:27Z",
   "asOf": "2027-01-01",
   "username": "tuhin-kanti-ghosh",
+  "historyStart": "2025-03-13",
   "totalPullRequests": 3,
   "mergedPullRequests": 1,
-  "totalCommits": 220,
+  "totalCommits": 222,
   "commitCoverage": "GitHub GraphQL totalCommitContributions, calendar years 2025–2027 (UTC)",
-  "totalContributions": 249,
+  "totalContributions": 251,
   "activeDays": 20,
   "currentStreak": 1,
   "longestStreak": 2,
-  "calendarStart": "2025-03-13",
+  "calendarStart": "2026-09-06",
   "calendarEnd": "2027-01-01",
   "months": [
-    {
-      "month": "Jan",
-      "count": 30
-    },
-    {
-      "month": "Mar",
-      "count": 1
-    },
     {
       "month": "Sep",
       "count": 11
@@ -36,6 +29,10 @@
     {
       "month": "Dec",
       "count": 182
+    },
+    {
+      "month": "Jan",
+      "count": 16
     }
   ],
   "languages": {
@@ -65,7 +62,7 @@
     "2026-12-27": 4,
     "2026-12-28": 15,
     "2026-12-30": 16,
-    "2027-01-01": 15
+    "2027-01-01": 16
   },
   "sources": {
     "pullRequests": "GitHub GraphQL user.pullRequests (states OPEN, CLOSED, MERGED)",
