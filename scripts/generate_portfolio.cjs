@@ -5,7 +5,7 @@ const path = require('node:path')
 
 module.exports = function generatePortfolio(root = path.resolve(__dirname, '..')) {
   const r = spawnSync('python3', [path.join(__dirname, 'render_portfolio.py')], { cwd: root, encoding: 'utf8' })
-  if (r.status !== 0) throw new Error('Portfolio particle render failed: ' + (r.stderr || r.stdout || '').trim().slice(-600))
+  if (r.status !== 0) throw new Error('Portfolio particle render failed: ' + ((r.stderr || '') + '\n' + (r.stdout || '')).trim().slice(-2000))
   return { ok: true, log: (r.stdout || '').trim() }
 }
 
