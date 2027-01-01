@@ -35,6 +35,18 @@ function checkSvg(name) {
   return errors
 }
 
+// Pure-Node GIF inspection so Actions does not depend on ffprobe.
+function gifInfo(file) {
+  const b = fs.readFileSync(file)
+  const sig = b.subarray(0, 6).toString('ascii')
+  const width = b.readUInt16LE(6), height = b.readUInt16LE(8)
+  let frames = 0
+  for (let i = 13; i < b.length - 3; i++) {
+    if (b[i] === 0x21 && b[i + 1] === 0xF9 && b[i + 2] === 0x04) frames++
+  }
+  return { sig, width, height, frames }
+}
+
 function checkReadme(stats) {
   const errors = []
   const r = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')
@@ -49,13 +61,15 @@ function checkReadme(stats) {
   if (!/<a href="https:\/\/tuhin-kanti-ghosh\.github\.io\/"><picture><source media="\(prefers-reduced-motion: reduce\)" srcset="assets\/portfolio\.svg"><img src="assets\/portfolio\.gif"/.test(r)) {
     errors.push('README portfolio particle panel link/fallback missing or wrong')
   }
-  const gif = path.join(ROOT, 'assets/portfolio.gif')
-  if (!fs.existsSync(gif)) errors.push('portfolio.gif missing')
+  const gifPath = path.join(ROOT, 'assets/portfolio.gif')
+  if (!fs.existsSync(gifPath)) errors.push('portfolio.gif missing')
   else {
-    const bytes = fs.statSync(gif).size
+    const bytes = fs.statSync(gifPath).size
     if (bytes < 200000 || bytes > 5 * 1024 * 1024) errors.push('portfolio.gif size out of range: ' + bytes)
-    const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height,nb_frames', '-of', 'csv=p=0', gif], { encoding: 'utf8' })
-    if (!/1000,240,216/.test(probe.stdout)) errors.push('portfolio.gif dimensions/frames unexpected: ' + probe.stdout.trim())
+    const info = gifInfo(gifPath)
+    if (info.sig !== 'GIF89a' || info.width !== 1000 || info.height !== 240 || info.frames < 180) {
+      errors.push('portfolio.gif dimensions/frames unexpected: ' + JSON.stringify(info))
+    }
   }
   if (!r.includes('srcset="assets/still.png"')) errors.push('README hero reduced-motion fallback missing')
   if (/<script|javascript:|<iframe|<canvas/i.test(r)) errors.push('README contains unsupported markup')

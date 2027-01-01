@@ -50,10 +50,12 @@ async function main() {
     stats.totalStars != null && metrics.includes(`>${fmt(stats.totalStars)}</text>`) &&
     ['TOTAL PRs', 'MERGED PRs', 'TOTAL COMMITS', 'TOTAL STARS'].every((l) => metrics.includes('>' + l + '</text>')) &&
     metrics.includes('starIcon') && metrics.includes('M250 58V168M500 58V168M750 58V168'), String(stats.totalStars))
+  const gifBuf = fs.readFileSync(path.join(ROOT, 'assets/portfolio.gif'))
+  const gifFrames = (gifBuf.toString('latin1').match(/\x21\xf9\x04/g) || []).length
   check('TEST 10c particle GIF valid and optimized',
-    fs.existsSync(path.join(ROOT, 'assets/portfolio.gif')) &&
-    fs.statSync(path.join(ROOT, 'assets/portfolio.gif')).size < 5 * 1024 * 1024 &&
-    spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', path.join(ROOT, 'assets/portfolio.gif')], { encoding: 'utf8' }).stdout.trim() === '216')
+    gifBuf.subarray(0, 6).toString('ascii') === 'GIF89a' &&
+    gifBuf.readUInt16LE(6) === 1000 && gifBuf.readUInt16LE(8) === 240 &&
+    gifFrames === 216 && gifBuf.length < 5 * 1024 * 1024, String(gifFrames) + ' frames')
 
   // TEST 11: graph axes, bars, points and language squares all animate.
   check('TEST 11 graph drawing animations', statsSvg.includes('statsAxis') && statsSvg.includes('barG0') && statsSvg.includes('dotG0') && statsSvg.includes('sqIn') && statsSvg.includes('statsBarGrad'))
