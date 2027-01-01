@@ -36,7 +36,7 @@ def resolve_ffmpeg():
 
 
 def ffmpeg_error(action, stderr):
-    detail = (stderr or '').decode('utf8', 'replace').strip()[-1200:]
+    detail = (stderr.decode('utf8', 'replace') if isinstance(stderr, bytes) else str(stderr or '')).strip()[-1200:]
     raise SystemExit(f'FFmpeg {action} failed.\n{detail or "No stderr reported."}\n{INSTALL_HINT}')
 import numpy as np
 
@@ -371,7 +371,13 @@ def main():
         for i in range(FRAMES):
             proc.stdin.write(render_frame(P, i / FPS, bg).tobytes())
         proc.stdin.close()
+        proc.stdin = None  # prevent communicate() from flushing an already closed pipe
     except (BrokenPipeError, OSError) as err:
+        try:
+            proc.stdin.close()
+        except OSError:
+            pass
+        proc.stdin = None
         _, stderr = proc.communicate()
         ffmpeg_error(f'GIF encoding ({err})', stderr)
     _, stderr = proc.communicate()
