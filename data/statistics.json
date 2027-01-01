@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2027-01-01T14:16:49Z",
+  "generatedAt": "2027-01-01T14:46:10Z",
   "asOf": "2027-01-01",
   "username": "tuhin-kanti-ghosh",
   "historyStart": "2025-03-13",
   "totalPullRequests": 3,
   "mergedPullRequests": 1,
-  "totalCommits": 222,
+  "totalStars": 8,
+  "totalCommits": 236,
   "commitCoverage": "GitHub GraphQL totalCommitContributions, calendar years 2025–2027 (UTC)",
-  "totalContributions": 251,
+  "totalContributions": 265,
   "activeDays": 20,
   "currentStreak": 1,
   "longestStreak": 2,
@@ -32,7 +33,7 @@
     },
     {
       "month": "Jan",
-      "count": 16
+      "count": 23
     }
   ],
   "languages": {
@@ -62,15 +63,14 @@
     "2026-12-27": 4,
     "2026-12-28": 15,
     "2026-12-30": 16,
-    "2027-01-01": 16
+    "2027-01-01": 23
   },
   "sources": {
-    "pullRequests": "GitHub REST search/issues (author:tuhin-kanti-ghosh type:pr)",
-    "merged": "GitHub REST search/issues (is:merged)",
+    "pullRequests": "GitHub GraphQL user.pullRequests (states OPEN, CLOSED, MERGED)",
+    "merged": "GitHub GraphQL user.pullRequests (states MERGED)",
     "commits": "GitHub GraphQL contributionsCollection.totalCommitContributions per calendar year",
     "contributions": "GitHub GraphQL contributionCalendar daily counts (includes commits, PRs, issues, reviews)",
     "languages": "GitHub REST public repos: one primary language per labeled repository",
     "totalStars": "GitHub REST /users/{login}/repos paginated: sum stargazers_count of owned public non-fork repos"
-  },
-  "totalStars": 8
+  }
 }
