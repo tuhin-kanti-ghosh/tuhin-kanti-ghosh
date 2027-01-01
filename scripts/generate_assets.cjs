@@ -72,7 +72,8 @@ function writeReadme(root, { profile, stack, stats, asOf }, { facts, projects })
   const blocks = [
     '<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/still.png">' +
       picture('hero.gif', profile.hero?.alt || 'TUHIN — Cybersecurity student building open-source tools in India. Web security and cloud infrastructure.') + '</picture>',
-    link(portfolio, picture('portfolio.svg', 'EXPLORE MY PORTFOLIO — ' + portfolio)),
+    link(portfolio, '<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/portfolio.svg">' +
+      picture('portfolio.gif', 'Animated crimson particle bat emblem forming the word PORTFOLIO — explore ' + portfolio) + '</picture>'),
     picture('about.svg', facts.map((f) => f[1]).join(' ')),
     picture('stack.svg', stack.tools.join(', ')),
     picture('metrics.svg', `Total pull requests ${stats.totalPullRequests ?? 'unavailable'}, merged pull requests ${stats.mergedPullRequests ?? 'unavailable'}, total commits ${stats.totalCommits ?? 'unavailable'}`),

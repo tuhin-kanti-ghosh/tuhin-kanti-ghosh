@@ -116,8 +116,10 @@ async function fetchWithToken(token, login, previous) {
   const s = streaks(days, +new Date(historyStart + 'T00:00:00Z'), endMs)
   const all = await restAll(`/users/${encodeURIComponent(login)}/repos?type=owner&sort=updated`, token)
   const counts = {}
+  let totalStars = 0
   for (const r of all) {
     if (r.fork || r.private) continue
+    totalStars += Number(r.stargazers_count || 0)
     const lang = r.language || 'Other'
     counts[lang] = (counts[lang] || 0) + 1
   }
@@ -141,7 +143,7 @@ async function fetchWithToken(token, login, previous) {
   return {
     generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     asOf: calendarEnd, username: login, historyStart,
-    totalPullRequests, mergedPullRequests,
+    totalPullRequests, mergedPullRequests, totalStars,
     totalCommits,
     commitCoverage: `GitHub GraphQL totalCommitContributions, calendar years ${createdYear}–${thisYear} (UTC)`,
     totalContributions, activeDays: s.activeDays,
@@ -152,26 +154,32 @@ async function fetchWithToken(token, login, previous) {
       merged: 'GitHub GraphQL user.pullRequests (states MERGED)',
       commits: 'GitHub GraphQL contributionsCollection.totalCommitContributions per calendar year',
       contributions: 'GitHub GraphQL contributionCalendar daily counts (includes commits, PRs, issues, reviews)',
-      languages: 'GitHub REST public repos: one primary language per labeled repository'
+      languages: 'GitHub REST public repos: one primary language per labeled repository',
+      totalStars: 'GitHub REST /users/{login}/repos paginated: sum stargazers_count of owned public non-fork repos'
     }
   }
 }
 
 async function fetchWithoutToken(login, previous) {
   const q = (s) => encodeURIComponent(`author:${login} type:pr ${s}`)
-  const [all, merged] = await Promise.all([
+  const [all, merged, repos] = await Promise.all([
     req(`https://api.github.com/search/issues?q=${q('')}&per_page=1`),
-    req(`https://api.github.com/search/issues?q=${q('is:merged')}&per_page=1`)
+    req(`https://api.github.com/search/issues?q=${q('is:merged')}&per_page=1`),
+    restAll(`/users/${encodeURIComponent(login)}/repos?type=owner&sort=updated`, '')
   ])
+  const totalStars = repos.filter((r) => !r.fork && !r.private)
+    .reduce((n, r) => n + Number(r.stargazers_count || 0), 0)
   return {
     ...previous,
     generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     totalPullRequests: Number(all.total_count || 0),
     mergedPullRequests: Number(merged.total_count || 0),
+    totalStars,
     sources: {
       ...(previous.sources || {}),
       pullRequests: 'GitHub REST search/issues (author:' + login + ' type:pr)',
       merged: 'GitHub REST search/issues (is:merged)',
+      totalStars: 'GitHub REST /users/{login}/repos paginated: sum stargazers_count of owned public non-fork repos',
       commits: previous.totalCommits == null
         ? 'Pending authenticated GraphQL run: lifetime totalCommitContributions'
         : previous.sources?.commits

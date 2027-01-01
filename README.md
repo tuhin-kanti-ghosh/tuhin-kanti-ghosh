@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://tuhin-kanti-ghosh.github.io/"><img src="assets/portfolio.svg" width="100%" alt="EXPLORE MY PORTFOLIO — https://tuhin-kanti-ghosh.github.io/"></a>
+  <a href="https://tuhin-kanti-ghosh.github.io/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/portfolio.svg"><img src="assets/portfolio.gif" width="100%" alt="Animated crimson particle bat emblem forming the word PORTFOLIO — explore https://tuhin-kanti-ghosh.github.io/"></picture></a>
 </p>
 
 <p align="center">
@@ -15,15 +15,15 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" width="100%" alt="Total pull requests 3, merged pull requests 1, total commits 224">
+  <img src="assets/metrics.svg" width="100%" alt="Total pull requests 3, merged pull requests 1, total commits 222">
 </p>
 
 <p align="center">
-  <a href="https://github.com/tuhin-kanti-ghosh?tab=repositories"><img src="assets/stats.svg" width="100%" alt="Sep 11, Oct 1, Nov 24, Dec 182, Jan 17. Primary languages by repository count — Go 6, Shell 5, TypeScript 4, JavaScript 2, Other 6"></a>
+  <a href="https://github.com/tuhin-kanti-ghosh?tab=repositories"><img src="assets/stats.svg" width="100%" alt="Sep 11, Oct 1, Nov 24, Dec 182, Jan 16. Primary languages by repository count — Go 6, Shell 5, TypeScript 4, JavaScript 2, Other 6"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="Lifetime 253 contributions over 20 active days. Current streak 1 days, longest streak 2 days. Recent calendar 2026-09-06 to 2027-01-01."></a>
+  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="Lifetime 251 contributions over 20 active days. Current streak 1 days, longest streak 2 days. Recent calendar 2026-09-06 to 2027-01-01."></a>
 </p>
 
 <p align="center">

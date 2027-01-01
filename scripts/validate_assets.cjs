@@ -38,7 +38,7 @@ function checkSvg(name) {
 function checkReadme(stats) {
   const errors = []
   const r = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')
-  const order = ['hero.gif', 'portfolio.svg', 'about.svg', 'stack.svg', 'metrics.svg', 'stats.svg',
+  const order = ['hero.gif', 'portfolio.gif', 'about.svg', 'stack.svg', 'metrics.svg', 'stats.svg',
     'streak.svg', 'projects.svg', 'repo-rustsec-suite.svg', 'GitHub.svg', 'end.svg']
   let pos = -1
   for (const file of order) {
@@ -46,15 +46,26 @@ function checkReadme(stats) {
     if (at <= pos) errors.push('README order/duplicate: ' + file)
     pos = at
   }
-  if (!/<a href="https:\/\/tuhin-kanti-ghosh\.github\.io\/">\s*<img src="assets\/portfolio\.svg"/.test(r)) {
-    errors.push('README portfolio button link missing or wrong')
+  if (!/<a href="https:\/\/tuhin-kanti-ghosh\.github\.io\/"><picture><source media="\(prefers-reduced-motion: reduce\)" srcset="assets\/portfolio\.svg"><img src="assets\/portfolio\.gif"/.test(r)) {
+    errors.push('README portfolio particle panel link/fallback missing or wrong')
+  }
+  const gif = path.join(ROOT, 'assets/portfolio.gif')
+  if (!fs.existsSync(gif)) errors.push('portfolio.gif missing')
+  else {
+    const bytes = fs.statSync(gif).size
+    if (bytes < 200000 || bytes > 5 * 1024 * 1024) errors.push('portfolio.gif size out of range: ' + bytes)
+    const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height,nb_frames', '-of', 'csv=p=0', gif], { encoding: 'utf8' })
+    if (!/1000,240,216/.test(probe.stdout)) errors.push('portfolio.gif dimensions/frames unexpected: ' + probe.stdout.trim())
   }
   if (!r.includes('srcset="assets/still.png"')) errors.push('README hero reduced-motion fallback missing')
   if (/<script|javascript:|<iframe|<canvas/i.test(r)) errors.push('README contains unsupported markup')
   const static = (v) => v == null ? '—' : Number(v).toLocaleString('en-US')
   const metrics = fs.readFileSync(path.join(ROOT, 'assets/metrics.svg'), 'utf8')
-  for (const val of [stats.totalPullRequests, stats.mergedPullRequests, stats.totalCommits]) {
+  for (const val of [stats.totalPullRequests, stats.mergedPullRequests, stats.totalCommits, stats.totalStars]) {
     if (val != null && !metrics.includes(`>${static(val)}</text>`)) errors.push('metrics.svg missing final value ' + static(val))
+  }
+  for (const label of ['TOTAL PRs', 'MERGED PRs', 'TOTAL COMMITS', 'TOTAL STARS']) {
+    if (!metrics.includes('>' + label + '</text>')) errors.push('metrics.svg missing column ' + label)
   }
   const streak = fs.readFileSync(path.join(ROOT, 'assets/streak.svg'), 'utf8')
   for (const val of [stats.currentStreak, stats.longestStreak, stats.totalContributions, stats.activeDays]) {

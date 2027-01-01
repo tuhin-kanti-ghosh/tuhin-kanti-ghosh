@@ -29,8 +29,9 @@ async function main() {
   }
   // TEST 3 & 4: portfolio CTA immediately after hero, before about, and correct link.
   const idx = (s) => readme.indexOf('assets/' + s)
-  check('TEST 3 portfolio button between hero and About', idx('hero.gif') < idx('portfolio.svg') && idx('portfolio.svg') < idx('about.svg'))
-  check('TEST 4 portfolio button links to portfolio URL', /<a href="https:\/\/tuhin-kanti-ghosh\.github\.io\/">\s*<img src="assets\/portfolio\.svg"/.test(readme))
+  check('TEST 3 portfolio particle panel between hero and About', idx('hero.gif') < idx('portfolio.gif') && idx('portfolio.gif') < idx('about.svg'))
+  check('TEST 4 portfolio panel links to portfolio URL with reduced-motion fallback',
+    /<a href="https:\/\/tuhin-kanti-ghosh\.github\.io\/"><picture><source media="\(prefers-reduced-motion: reduce\)" srcset="assets\/portfolio\.svg"><img src="assets\/portfolio\.gif"/.test(readme))
 
   // TEST 5 & 6: every original tool present and technology-specific idle animations exist.
   check('TEST 5 all 16 technology icons present', stack.tools.length === 16 && stack.tools.every((t) => stackSvg.includes(`>${t}</text>`)))
@@ -45,6 +46,14 @@ async function main() {
   check('TEST 8 total PRs final value', metrics.includes(`>${fmt(stats.totalPullRequests)}</text>`), String(stats.totalPullRequests))
   check('TEST 9 merged PRs final value', metrics.includes(`>${fmt(stats.mergedPullRequests)}</text>`), String(stats.mergedPullRequests))
   check('TEST 10 commits final value', metrics.includes(`>${fmt(stats.totalCommits)}</text>`), String(stats.totalCommits))
+  check('TEST 10b total stars final value and 4 columns',
+    stats.totalStars != null && metrics.includes(`>${fmt(stats.totalStars)}</text>`) &&
+    ['TOTAL PRs', 'MERGED PRs', 'TOTAL COMMITS', 'TOTAL STARS'].every((l) => metrics.includes('>' + l + '</text>')) &&
+    metrics.includes('starIcon') && metrics.includes('M250 58V168M500 58V168M750 58V168'), String(stats.totalStars))
+  check('TEST 10c particle GIF valid and optimized',
+    fs.existsSync(path.join(ROOT, 'assets/portfolio.gif')) &&
+    fs.statSync(path.join(ROOT, 'assets/portfolio.gif')).size < 5 * 1024 * 1024 &&
+    spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', path.join(ROOT, 'assets/portfolio.gif')], { encoding: 'utf8' }).stdout.trim() === '216')
 
   // TEST 11: graph axes, bars, points and language squares all animate.
   check('TEST 11 graph drawing animations', statsSvg.includes('statsAxis') && statsSvg.includes('barG0') && statsSvg.includes('dotG0') && statsSvg.includes('sqIn') && statsSvg.includes('statsBarGrad'))
