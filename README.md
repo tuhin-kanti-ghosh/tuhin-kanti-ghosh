@@ -15,15 +15,15 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" width="100%" alt="Total pull requests 3, merged pull requests 1, total commits unavailable">
+  <img src="assets/metrics.svg" width="100%" alt="Total pull requests 3, merged pull requests 1, total commits 220">
 </p>
 
 <p align="center">
-  <a href="https://github.com/tuhin-kanti-ghosh?tab=repositories"><img src="assets/stats.svg" width="100%" alt="Sep 11, Oct 1, Nov 24, Dec 182, Jan 8. Primary languages by repository count — Go 6, Shell 5, TypeScript 4, Rust 2, Other 3"></a>
+  <a href="https://github.com/tuhin-kanti-ghosh?tab=repositories"><img src="assets/stats.svg" width="100%" alt="Jan 30, Mar 1, Sep 11, Oct 1, Nov 24, Dec 182. Primary languages by repository count — Go 6, Shell 5, TypeScript 4, JavaScript 2, Other 6"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="2026-09-06 to 2027-01-01 — 226 contributions over 19 active days. Current streak 1 days, longest streak 2 days."></a>
+  <a href="https://github.com/tuhin-kanti-ghosh"><img src="assets/streak.svg" width="100%" alt="2025-03-13 to 2027-01-01 — 249 contributions over 20 active days. Current streak 1 days, longest streak 2 days."></a>
 </p>
 
 <p align="center">

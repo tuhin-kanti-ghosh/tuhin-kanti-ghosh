@@ -1,18 +1,26 @@
 {
-  "generatedAt": "2027-01-01T12:28:58Z",
+  "generatedAt": "2027-01-01T12:31:48Z",
   "asOf": "2027-01-01",
   "username": "tuhin-kanti-ghosh",
   "totalPullRequests": 3,
   "mergedPullRequests": 1,
-  "totalCommits": null,
-  "commitCoverage": null,
-  "totalContributions": 226,
-  "activeDays": 19,
+  "totalCommits": 220,
+  "commitCoverage": "GitHub GraphQL totalCommitContributions, calendar years 2025–2027 (UTC)",
+  "totalContributions": 249,
+  "activeDays": 20,
   "currentStreak": 1,
   "longestStreak": 2,
-  "calendarStart": "2026-09-06",
+  "calendarStart": "2025-03-13",
   "calendarEnd": "2027-01-01",
   "months": [
+    {
+      "month": "Jan",
+      "count": 30
+    },
+    {
+      "month": "Mar",
+      "count": 1
+    },
     {
       "month": "Sep",
       "count": 11
@@ -28,20 +36,17 @@
     {
       "month": "Dec",
       "count": 182
-    },
-    {
-      "month": "Jan",
-      "count": 8
     }
   ],
   "languages": {
     "Go": 6,
     "Shell": 5,
     "TypeScript": 4,
-    "Rust": 2,
-    "Other": 3
+    "JavaScript": 2,
+    "Other": 6
   },
   "days": {
+    "2025-03-13": 1,
     "2026-09-06": 2,
     "2026-09-23": 1,
     "2026-09-24": 3,
@@ -60,11 +65,13 @@
     "2026-12-27": 4,
     "2026-12-28": 15,
     "2026-12-30": 16,
-    "2027-01-01": 8
+    "2027-01-01": 15
   },
   "sources": {
-    "pullRequests": "GitHub REST search/issues (author:tuhin-kanti-ghosh type:pr)",
-    "merged": "GitHub REST search/issues (is:merged)",
-    "commits": "Pending authenticated GraphQL run: lifetime totalCommitContributions"
+    "pullRequests": "GitHub GraphQL user.pullRequests (states OPEN, CLOSED, MERGED)",
+    "merged": "GitHub GraphQL user.pullRequests (states MERGED)",
+    "commits": "GitHub GraphQL contributionsCollection.totalCommitContributions per calendar year",
+    "contributions": "GitHub GraphQL contributionCalendar daily counts (includes commits, PRs, issues, reviews)",
+    "languages": "GitHub REST public repos: one primary language per labeled repository"
   }
 }
