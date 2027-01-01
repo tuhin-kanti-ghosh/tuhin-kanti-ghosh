@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic particle simulation for assets/portfolio.gif and assets/portfolio.svg.
 
-Requires numpy and ffmpeg only (both installable in GitHub Actions).
+Requires numpy and ffmpeg only (both available in GitHub Actions).
 Phases: emergence (0-1.2s), bat emblem formation (1.2-2.8s), stabilization (2.8-3.5s),
 PORTFOLIO reveal (3.5-4.5s), restrained blink (4.5-7.5s), vortex dissolution (7.5-9s).
 """
